@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-thread-100;
+  }
+  body {
+    @apply bg-paper text-ink;
+  }
+  ::selection {
+    @apply bg-thread-200 text-thread-900;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-thread-500 ring-offset-2 ring-offset-paper;
+  }
+  h1, h2, h3 {
+    font-family: "Bricolage Grotesque", sans-serif;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  .skeleton {
+    @apply relative overflow-hidden bg-thread-100;
+    background-image: linear-gradient(
+      90deg,
+      rgba(76, 29, 149, 0.06) 0px,
+      rgba(76, 29, 149, 0.14) 40px,
+      rgba(76, 29, 149, 0.06) 80px
+    );
+    background-size: 800px 100%;
+    animation: shimmer 1.6s infinite linear;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-thread-200 rounded-full;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .thread-node {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: node-pulse 4s ease-in-out infinite;
+  }
+  .thread-edge {
+    animation: edge-glow 6s ease-in-out infinite;
+  }
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  .animate-float-slow {
+    animation: float-slow 5s ease-in-out infinite;
+  }
+  .animate-blob-slow {
+    animation: blob-slow 12s ease-in-out infinite;
+  }
+  .animate-caret {
+    animation: caret-blink 1s step-end infinite;
+  }
+}
+
+@keyframes caret-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes node-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.35); }
+}
+
+@keyframes edge-glow {
+  0%, 100% { stroke-opacity: 0.15; }
+  50% { stroke-opacity: 0.5; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-14px) rotate(-1deg); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes blob-slow {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(20px, -30px) scale(1.1); }
+}
