@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import Button from "../ui/Button";
 import Avatar from "../ui/Avatar";
+import EmojiPicker from "../ui/EmojiPicker";
 import { useAuth } from "../../context/AuthContext";
 import { compressImage } from "../../utils/compressImage";
 
@@ -21,6 +22,25 @@ export default function PostForm({
   const [error, setError] = useState("");
   const fileRef = useRef(null);
   const submittingRef = useRef(false);
+  const textareaRef = useRef(null);
+
+  const insertEmoji = (emoji) => {
+    const el = textareaRef.current;
+    if (!el) {
+      setBody((b) => b + emoji);
+      return;
+    }
+    const start = el.selectionStart ?? body.length;
+    const end = el.selectionEnd ?? body.length;
+    const next = body.slice(0, start) + emoji + body.slice(end);
+    setBody(next);
+    // Put the cursor right after the inserted emoji once React re-renders.
+    requestAnimationFrame(() => {
+      el.focus();
+      const pos = start + emoji.length;
+      el.setSelectionRange(pos, pos);
+    });
+  };
 
   const handleFile = async (e) => {
     const file = e.target.files?.[0];
@@ -84,6 +104,7 @@ export default function PostForm({
         />
         <div className="flex-1">
           <textarea
+            ref={textareaRef}
             value={body}
             onChange={(e) => setBody(e.target.value)}
             placeholder="إيه اللي في بالك دلوقتي؟"
@@ -133,27 +154,30 @@ export default function PostForm({
         </div>
       </div>
       <div className="mt-3 flex items-center justify-between border-t border-thread-50 pt-3">
-        <label className="flex items-center gap-1.5 text-xs font-medium text-thread-700 hover:text-thread-800 cursor-pointer px-2.5 py-1.5 rounded-lg hover:bg-thread-50">
-          <svg
-            className="h-4 w-4"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-          >
-            <rect x="3" y="3" width="18" height="18" rx="3" />
-            <circle cx="9" cy="9" r="1.5" />
-            <path d="M21 15l-5-5-9 9" />
-          </svg>
-          صورة
-          <input
-            ref={fileRef}
-            type="file"
-            accept="image/*"
-            onChange={handleFile}
-            className="hidden"
-          />
-        </label>
+        <div className="flex items-center gap-1">
+          <label className="flex items-center gap-1.5 text-xs font-medium text-thread-700 hover:text-thread-800 cursor-pointer px-2.5 py-1.5 rounded-lg hover:bg-thread-50">
+            <svg
+              className="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+            >
+              <rect x="3" y="3" width="18" height="18" rx="3" />
+              <circle cx="9" cy="9" r="1.5" />
+              <path d="M21 15l-5-5-9 9" />
+            </svg>
+            صورة
+            <input
+              ref={fileRef}
+              type="file"
+              accept="image/*"
+              onChange={handleFile}
+              className="hidden"
+            />
+          </label>
+          <EmojiPicker onSelect={insertEmoji} />
+        </div>
         <div className="flex items-center gap-2">
           {onCancel && (
             <Button type="button" variant="ghost" size="sm" onClick={onCancel}>
